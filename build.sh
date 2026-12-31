@@ -15,7 +15,7 @@ rm -rf "$OUT" && mkdir -p "$OUT/classes" "$OUT/dex"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$AJAR" \
   --manifest "$SRC/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 6 --version-name 1.5 \
+  --version-code 10 --version-name 2.3 \
   "$OUT/res.zip"
 
 # compile java
@@ -38,5 +38,5 @@ fi
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 mkdir -p ../your_files/ForestGPS
 "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-  --out ../your_files/ForestGPS/ForestGPS-v1.5.apk "$OUT/aligned.apk"
-echo "APK built: ../your_files/ForestGPS/ForestGPS-v1.5.apk"
+  --out ../your_files/ForestGPS/ForestGPS-v2.3.apk "$OUT/aligned.apk"
+echo "APK built: ../your_files/ForestGPS/ForestGPS-v2.3.apk"

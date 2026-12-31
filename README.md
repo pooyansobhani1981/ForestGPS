@@ -1,98 +1,67 @@
-# ForestGPS 🌲🧭
+# ForestGPS 🌲
 
-**Free, open-source, fully offline Android GPS for forestry fieldwork** — by [Pooyan Sobhani](https://pooyansobhani1981.github.io/).
+Free, open-source Android GPS for forestry fieldwork, by **Pooyan Sobhani**.
+A phone replacement for a Garmin eTrex Vista: UTM X/Y, true-north compass, waypoints, GoTo, tracks, walked-area mapping — and, since v2.3, downloadable **offline maps with a topographic layer**.
 
-In the forest there is no internet — only satellites. For years I carried a Garmin eTrex Vista handheld to find the X and Y of every plot and tree. Those units are costly and hard to obtain, so I built ForestGPS: the phone already in your pocket does that work — offline, free and open source.
+**Download:** [ForestGPS-v2.3.apk](https://github.com/pooyansobhani1981/ForestGPS/releases/download/v2.3/ForestGPS-v2.3.apk) · Project page: https://pooyansobhani1981.github.io/forestgps.html
 
-📄 Project page: https://pooyansobhani1981.github.io/forestgps.html
-🌳 Companion app: [TreeMeasure](https://github.com/pooyansobhani1981/TreeMeasure) — free offline tree height, diameter and volume measurement.
+## What it does (v2.3)
+- Live GNSS position (GPS + Galileo + GLONASS + BeiDou where supported): latitude/longitude, **UTM zone, X (easting), Y (northing)** computed on-device (WGS84), altitude, colour-coded accuracy, speed, bearing, and an explicit satellite line — "🛰 Connected to N satellites (M seen)" with per-constellation counts.
+- **Real offline compass** showing **true north** (magnetic declination applied on-device), beside the UTM block (left in Persian/RTL), with calibration hint when sensor accuracy is low. Same heading drives the GoTo arrow.
+- **Offline maps (new):** while you have internet, download a region once — "Rome + Prima Porta" or "around me" (3 / 6 / 12 km). Vector map data from **OpenFreeMap** (© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles), whose terms expressly allow user-started offline downloads. In the forest the map works with no internet: live position with accuracy circle and heading, named waypoints, tracks and areas on the map, pan, pinch/+− zoom, "Follow me".
+- **Topographic layer (new):** elevation data from **Terrain Tiles (Mapzen) on AWS Open Data**. Contour lines every **10 m**, bold and labelled every **50 m**, with hillshade, drawn on-device over the street map; elevation at your position from the terrain model. One clear orange download button directly under the map; the layer switches itself on after download.
+- **Waypoints** (named, typed), **30-second averaged point**, **GoTo** arrow with distance/bearing/ETA, **track recording**.
+- **Area mode:** walk the boundary, close it, get live m²/hectares + perimeter and a UTM-grid boundary map (PNG export 1600×2000).
+- **Export** GPX (waypoints, tracks, closed area polygon) and CSV with UTM columns — ready for QGIS and forest field forms.
+- English / فارسی / Italiano, big glove-friendly buttons, screen stays on.
 
-## Download
+## Internet — honest and limited
+Since v2 the app holds the internet permission, used **only** for map/topography downloads that you start yourself. GPS positioning is fully offline (airplane mode with Location on works), your location is never uploaded, and there is no account. The map server only sees which map squares were requested.
 
-Download **ForestGPS-v1.5.apk** from the [Releases](../../releases) page, copy it to an Android phone (Android 8.0+), tap the file, allow "install from this source" if Android asks, then allow **precise location** when the app asks. Turn on Location/GPS; the first fix under open sky can take a minute.
+## Field test — Rome, 31 December 2026
+Outdoors in Prima Porta: fix at **±2 m**, connected to **29–33 satellites** (48 seen; GPS · Galileo · GLONASS · BeiDou), offline topographic map with contours working while moving, elevation readout changing with position. Earlier tests: Piazza del Popolo GoTo arrival at 3 m, walked area 1.113 ha; first area test 278 m² at ±2–4 m with 32 satellites.
 
-## Features (v1.5)
+## Accuracy — honest limits
+Under a closed forest canopy a phone is typically accurate to **3–10 m**, sometimes worse; centimetre accuracy needs a separate RTK receiver. The terrain model is about 19 m per pixel with several-metre elevation error — excellent for reading slope, valleys and ridges, not an official topographic survey. Phone GPS altitude and model elevation can differ noticeably; contour lines are the reference for relief.
 
-- **Live position, honestly shown** — UTM zone, X (easting) and Y (northing) in large type, computed on the phone (WGS84), with latitude/longitude, altitude, speed and bearing.
-- **Accuracy in metres, colour-coded** — green up to ±10 m, yellow to ±30 m, red beyond, so a poor fix is never mistaken for a good one. If the position still comes from the network while GPS is acquiring, the app says so plainly.
-- **Satellites, clearly counted** — "🛰 Connected to N satellites (M seen)" with the connected count for each constellation: GPS, Galileo, GLONASS, BeiDou (where the phone supports them).
-- **Real offline compass** beside the UTM block (right in EN/IT, left in FA) — shiny dial, red north needle, degree ticks, heading readout in degrees and cardinal name. Magnetic declination is applied offline, so it shows **true north**. Figure-8 calibration hint when sensor accuracy is low.
-- **Named waypoints, unlimited** — save a tree, plot corner, spring, camp or hazard with one tap, its type, UTM coordinates, altitude and accuracy.
-- **Averaged point (30 seconds)** — stand still at a plot corner while fixes are averaged, weighted by accuracy, for a better point.
-- **GoTo** — tap a saved point and follow a large rotating arrow with distance, bearing and rough arrival time — simpler and clearer than the old handheld GoTo.
-- **Track recording** — record your route with distance, duration and point count, then name and save it.
-- **Walk an area, close it, map it** — start at one point, walk the boundary (even for an hour), then finish: ForestGPS closes the polygon back to the start and draws its map. Live elapsed time, distance, area in m² and hectares, and closed perimeter while walking; pause, resume or cancel at any time.
-- **Topographic-style boundary map** — UTM grid with coordinate labels, north arrow, scale bar, start marker and named waypoints inside; exportable as a large PNG image (1600×2000).
-- **Export for QGIS and field forms** — waypoints, tracks and closed areas as GPX; CSV with UTM columns and an area summary.
-- **Three languages** — English, Persian (فارسی) and Italian interface, large high-contrast glove-friendly buttons, screen stays on while you work.
-- **Fully offline** — no account, **no internet permission at all**, nothing is sent anywhere. Satellite positioning needs no internet: airplane mode with Location on still works and saves battery.
+## Install
+Download `ForestGPS-v2.3.apk`, tap it on an Android phone (8.0+), allow "install from this source" if asked, allow precise location, turn on Location/GPS. Installs over earlier versions, keeping waypoints/tracks/areas. Then, on Wi-Fi, download your map + topography region once.
 
-## Field test — Rome, 29 December 2026
-
-In the first outdoor test in Rome, ForestGPS held a GPS fix at **±2–4 m** accuracy under open sky, connected to **32 satellites of 49 seen** across GPS, Galileo, GLONASS and BeiDou, and closed a walked area of **278 m² (0.028 ha)** with a 104 m perimeter, rendering its UTM-grid boundary map on the phone.
-
-## Honest limits
-
-- Under a closed forest canopy a phone is typically accurate to **3–10 m**, sometimes worse — the same physics as a handheld Garmin, whose advantage was the rugged body and AA batteries, not magic accuracy. Centimetre accuracy would need a separate RTK receiver.
-- The boundary map is drawn from your walked boundary with a UTM grid; it is **not an official topographic survey**.
-- **Offline map tiles are not included yet** — planned for a future version.
-- Area accuracy follows boundary GPS accuracy: walk slowly at corners and pause there a few seconds.
-
-## Build from source
-
-No Gradle needed. You need JDK 17, Android build-tools 34 and platform android-34 placed under `tools/` (`tools/jdk17`, `tools/sdk/build-tools/34.0.0`, `tools/sdk/platforms/android-34`), then:
-
-```bash
-bash build.sh
-```
-
-This compiles the single-activity Java app with `javac` + `d8` + `aapt2`, aligns and debug-signs the APK. Package: `org.pooyansobhani.forestgps`, min Android 8.0 (API 26), target 34.
+## Build
+No Gradle. JDK 17 + Android build-tools 34 + platform android-34 under `tools/`: `bash build.sh`.
 
 ## Licence
-
-MIT © 2026 Pooyan Sobhani — free to use, copy and improve. See [LICENSE](LICENSE).
+MIT © Pooyan Sobhani. Map data © OpenStreetMap contributors, OpenFreeMap, © OpenMapTiles; terrain: Mapzen/AWS Open Data.
 
 ---
 
-# ForestGPS — Italiano 🇮🇹
+# ForestGPS 🌲 (Italiano)
 
-**GPS Android gratuito, open source e completamente offline per il lavoro forestale sul campo** — di [Pooyan Sobhani](https://pooyansobhani1981.github.io/).
+GPS Android gratuito e open source per il lavoro forestale in campo, di **Pooyan Sobhani**: coordinate UTM X/Y, bussola con nord vero, waypoint, GoTo, tracce, rilievo di aree percorse a piedi — e, dalla v2.3, **mappe offline scaricabili con livello topografico**.
 
-In foresta non c'è internet — solo satelliti. Per anni ho portato un Garmin eTrex Vista per trovare X e Y di ogni parcella e albero. Quegli strumenti sono costosi e difficili da ottenere, così ho creato ForestGPS: il telefono in tasca fa quel lavoro — offline, gratis e open source.
+**Download:** [ForestGPS-v2.3.apk](https://github.com/pooyansobhani1981/ForestGPS/releases/download/v2.3/ForestGPS-v2.3.apk) · Pagina del progetto: https://pooyansobhani1981.github.io/forestgps.html
 
-📄 Pagina del progetto: https://pooyansobhani1981.github.io/forestgps.html
-🌳 App compagna: [TreeMeasure](https://github.com/pooyansobhani1981/TreeMeasure)
+## Cosa fa (v2.3)
+- Posizione GNSS in tempo reale (GPS + Galileo + GLONASS + BeiDou): latitudine/longitudine, **zona UTM, X, Y** calcolati sul telefono (WGS84), quota, precisione a colori, velocità, direzione e conteggio esplicito dei satelliti connessi/visti, per costellazione.
+- **Bussola offline con nord vero** (declinazione magnetica applicata sul dispositivo), accanto al blocco UTM.
+- **Mappe offline (nuovo):** con internet si scarica una regione una sola volta — "Roma + Prima Porta" oppure "intorno a me" (3 / 6 / 12 km). Dati vettoriali **OpenFreeMap** (© OpenStreetMap contributors · OpenFreeMap · © OpenMapTiles), le cui condizioni consentono espressamente i download offline avviati dall'utente. Nel bosco la mappa funziona senza internet: posizione in tempo reale con cerchio di precisione e direzione, waypoint con nome, tracce e aree sulla mappa, zoom e "Seguimi".
+- **Livello topografico (nuovo):** dati altimetrici **Terrain Tiles (Mapzen) su AWS Open Data**. Curve di livello ogni **10 m**, in grassetto e numerate ogni **50 m**, con ombreggiatura del rilievo, disegnate sul telefono sopra la mappa stradale; quota della posizione dal modello del terreno. Pulsante arancione di download subito sotto la mappa; il livello si attiva da solo dopo il download.
+- **Waypoint** con nome e tipo, **punto mediato di 30 secondi**, **GoTo** con freccia/distanza/direzione, **registrazione tracce**.
+- **Modalità area:** si percorre il confine, si chiude e si ottengono m²/ettari + perimetro e mappa del confine con griglia UTM (export PNG 1600×2000).
+- **Export** GPX e CSV con colonne UTM, pronti per QGIS e schede forestali.
+- English / فارسی / Italiano, pulsanti grandi adatti ai guanti, schermo sempre acceso.
 
-## Download
+## Internet — onesto e limitato
+Dalla v2 l'app ha il permesso internet, usato **solo** per i download di mappa/topografia avviati dall'utente. Il posizionamento GPS è completamente offline, la posizione non viene mai inviata e non serve nessun account.
 
-Scarica **ForestGPS-v1.5.apk** dalla pagina [Releases](../../releases), copialo su un telefono Android (8.0+), tocca il file, consenti "installa da questa fonte" se Android lo chiede, poi consenti la **posizione precisa**. Attiva Posizione/GPS; il primo fix a cielo aperto può richiedere un minuto.
-
-## Funzioni (v1.5)
-
-- **Posizione in tempo reale** — zona UTM, X e Y in caratteri grandi, calcolati sul telefono (WGS84), con latitudine/longitudine, altitudine, velocità e direzione.
-- **Precisione in metri, a colori** — verde fino a ±10 m, giallo fino a ±30 m, rosso oltre. Se la posizione viene ancora dalla rete mentre il GPS acquisisce, l'app lo dice chiaramente.
-- **Satelliti contati chiaramente** — "🛰 Collegato a N satelliti (M visti)" con il conteggio per costellazione: GPS, Galileo, GLONASS, BeiDou.
-- **Bussola offline vera** accanto al blocco UTM — quadrante lucido, ago nord rosso, lettura della direzione in gradi. Declinazione magnetica applicata offline: mostra il **nord vero**.
-- **Punti nominati illimitati** — albero, angolo di parcella, sorgente, campo o pericolo, con tipo, coordinate UTM, altitudine e precisione.
-- **Punto mediato (30 secondi)** per un punto migliore agli angoli delle parcelle.
-- **GoTo** — tocca un punto salvato e segui una grande freccia rotante con distanza e direzione.
-- **Registrazione traccia** con distanza, durata e numero di punti.
-- **Cammina un'area, chiudila, mappala** — parti da un punto, cammina il confine (anche per un'ora), poi chiudi: ForestGPS chiude il poligono e disegna la mappa. Area in m² ed ettari e perimetro in tempo reale; pausa e ripresa incluse.
-- **Mappa del confine in stile topografico** — griglia UTM con coordinate, freccia del nord, scala, esportabile come immagine PNG grande.
-- **Esportazione per QGIS** — GPX e CSV con colonne UTM e riepilogo delle aree.
-- **Tre lingue** — inglese, persiano e italiano; pulsanti grandi e ad alto contrasto.
-- **Completamente offline** — nessun account, **nessun permesso internet**, niente viene inviato da nessuna parte.
-
-## Test sul campo — Roma, 29 dicembre 2026
-
-Primo test all'aperto a Roma: fix GPS con precisione **±2–4 m** a cielo aperto, **32 satelliti collegati su 49 visti** (GPS, Galileo, GLONASS, BeiDou) e un'area camminata chiusa di **278 m² (0,028 ha)** con perimetro di 104 m, con mappa a griglia UTM disegnata sul telefono.
+## Test sul campo — Roma, 31 dicembre 2026
+All'aperto a Prima Porta: fix a **±2 m**, **29–33 satelliti** connessi (48 visti), mappa topografica offline con curve di livello funzionante in movimento. Test precedenti: GoTo a Piazza del Popolo con arrivo a 3 m, area percorsa di 1,113 ha.
 
 ## Limiti onesti
+Sotto chioma forestale chiusa un telefono è tipicamente preciso entro **3–10 m**; la precisione centimetrica richiede un ricevitore RTK. Il modello del terreno ha pixel di circa 19 m ed errore altimetrico di alcuni metri: ottimo per leggere pendenze, valli e creste, non è un rilievo topografico ufficiale.
 
-- Sotto una chioma forestale chiusa un telefono è tipicamente preciso a **3–10 m**, a volte peggio — la stessa fisica di un Garmin palmare. La precisione centimetrica richiederebbe un ricevitore RTK separato.
-- La mappa del confine è disegnata dal confine camminato con griglia UTM; **non è un rilievo topografico ufficiale**.
-- **Le mappe offline non sono ancora incluse** — previste in una versione futura.
+## Installazione
+Scarica `ForestGPS-v2.3.apk`, toccalo su un telefono Android (8.0+), consenti l'installazione da questa fonte se richiesto, consenti la posizione precisa e attiva la localizzazione. Si installa sopra le versioni precedenti mantenendo i dati. Poi, in Wi-Fi, scarica una volta mappa e topografia della tua zona.
 
 ## Licenza
-
-MIT © 2026 Pooyan Sobhani — libero di usare, copiare e migliorare. Vedi [LICENSE](LICENSE).
+MIT © Pooyan Sobhani. Dati mappa © OpenStreetMap contributors, OpenFreeMap, © OpenMapTiles; terreno: Mapzen/AWS Open Data.
